@@ -1,0 +1,77 @@
+![KAAN P1 • Gölge 03 • Flight Simulator V18](docs/heading.svg)
+
+<p align="center">
+  <b><a href="#kurulum">Kurulum</a>　 ·　 <a href="#kokpit">Kokpit</a>　 ·　 <a href="#galeri">Galeri</a>　 ·　 <a href="docs/EN.md">English</a>　 ·　 <a href="https://github.com/MFaikduman/KAAN-Flight/releases/tag/v18.0.0">V18 uçuş videosu ↗</a></b>
+</p>
+
+[![Gün batımında bulut denizinin üzerinde uçuş](docs/images/Flight.png)](https://github.com/MFaikduman/KAAN-Flight/releases/tag/v18.0.0)
+
+# KAAN P1　/　Gölge 03
+
+Nehir yatağını takip ederek vadiye gir, kokpitten sağdaki şelaleyi izle ve bulutların üzerine tırman. **Gölge 03**, Unreal Engine 5.7 ve JSBSim ile geliştirilen bağımsız bir uçuş simülasyonu. Fotoğraflardaki tüm sahneler oyun içinde oluşturuldu.
+
+| Görüntü | Hareket | Dünya | Platform |
+|:--|:--|:--|:--|
+| UE 5.7.4 · DX12 | JSBSim · 120 Hz | Akışla yüklenen dağ vadisi | Windows x64 |
+
+## Kokpit
+
+![Kuru havada kanopi ve vadi geçişi](docs/images/Cockpit18.png)
+
+**V18** ile kanopide bakış açısına göre değişen yansımalar, kavisli güneşlik, kadran halkaları ve anahtar korumaları eklendi. Navigasyon ekranındaki nehir çizgisi, dışarıdaki vadinin koordinatlarından hesaplanıyor.
+
+| Panel yakın planı | Yağmurda kanopi |
+|:--|:--|
+| [![Panel](docs/images/Panel18.png)](docs/images/Panel18.png) | [![Yağmur](docs/images/RainGlass14.png)](docs/images/RainGlass14.png) |
+
+## Kurulum
+
+Windows x64, DirectX 12 uyumlu bir ekran kartı, **Unreal Engine 5.7.4** ve Visual Studio 2022'nin C++ oyun geliştirme araçları ile Windows SDK gerekir. İlk çalıştırmada bağımlılıklar ve gölgelendiriciler hazırlanır.
+
+```powershell
+git clone https://github.com/MFaikduman/KAAN-Flight.git
+cd KAAN-Flight
+$env:UE_5_7_ROOT = 'C:\Program Files\Epic Games\UE_5.7'
+.\Setup.ps1
+.\Fly.ps1 -Scene Valley
+```
+
+Motor farklı bir klasördeyse üçüncü satırdaki yolu değiştir. Kurulum, Unreal'ın Python ortamını kullanarak NumPy ve JSBSim'i proje içindeki `Tools/Runtime` dizinine kurar, uçuş testlerini çalıştırır, C++ modülünü derler ve 23 ses efektini yerel olarak üretir. Oyun Unreal'ın `-game` modunda açılır.
+
+| Başlangıç | Komut |
+|:--|:--|
+| Hangarda hazır bekle | `.\Fly.ps1 -Scene Hangar` |
+| Vadiye otomatik gir | `.\Fly.ps1 -Scene Valley` |
+| Altın saatte bulutların üzerine çık | `.\Fly.ps1 -Scene Sunset` |
+| Yıldızların altında uç | `.\Fly.ps1 -Scene Night` |
+| Bulut içinde başla | `.\Fly.ps1 -Scene CloudStart` |
+
+Sessiz başlamak için komuta `-Quiet` ekle.
+
+## İlk uçuş
+
+| Tuşlar | Kontrol |
+|:--|:--|
+| **Home** · **Z** · **End** | Kokpit · panel yakın planı · takip kamerası |
+| **F** · **W / S** | Otomatik ve manuel kumanda geçişi · gaz |
+| **A / D** · **↓ / ↑** | Yatış · burun yukarı / aşağı |
+| **1** · **2** · **3** · **4** | Gündüz · gece · gün batımı · yağmur |
+| **Tab** · **M** · **H** | Göstergeler · ses · yardım |
+
+## Galeri
+
+[![Göl üzerinden vadiye dönüş](docs/images/Basin14.png)](docs/images/Basin14.png)
+
+| Su perdesi ve sürüklenen sis | Ladin, çam ve kızılağaç |
+|:--|:--|
+| [![Şelale](docs/images/Foam18.png)](docs/images/Foam18.png) | [![Orman](docs/images/Trees18.png)](docs/images/Trees18.png) |
+| **Dönüşte gövde ışığı** | **Bulutların üzerinde gece** |
+| [![Yatış](docs/images/Turn.png)](docs/images/Turn.png) | [![Yıldızlar](docs/images/Night14.png)](docs/images/Night14.png) |
+
+## Projenin içinde
+
+- [Uçuş modeli](Tools/flight.py) özel kuvvet ve momentleri JSBSim ile 120 Hz'de işler. [Testler](Tools/verify_flight.py) ardışık Mach geçişlerini, dönüşü, tırmanışı ve uzun vadi uçuşunu denetler.
+- [Bitki örtüsü](Source/KaanSim/Landscape.inl) üç ağaç ailesinin 12 farklı formunu eğim, yükseklik ve kıyıya göre dağıtır. [Blender betiği](Tools/canopy18.py) dokuz yeni formun dal ve gövde geometrisini üretir.
+- [Kokpit parçaları](Source/KaanSim/Coaming.inl) çalışma anında çizilir. [Optik malzeme](Tools/optics.py) ekran dokusunu, güneş yönünü ve yağmuru birlikte kullanır.
+
+**Kapsam**　Bu bağımsız projenin uçuş modeli ve kokpiti yaklaşık bir yorumdur. Gerçek KAAN uçuş verileriyle doğrulanmamıştır. TUSAŞ ile resmî bir bağlantısı yoktur. [Kaynaklar, sürüm farkları ve teknik notlar](docs/NOTES.md)
