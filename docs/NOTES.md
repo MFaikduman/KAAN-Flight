@@ -14,6 +14,20 @@ Ekran görüntüleri Unreal oyun modunda 1920 × 1080 çıktı çözünürlüğ�
 - Uçak geometrisi proje için hazırlanmış çalışma zamanı ağlarıyla gelir. Blender kaynak sahnesi ve ham tarama dosyaları paketin dışında tutuldu. UE içe aktarma yolları anonimleştirildi. Hazır malzemeler doğrudan kullanılabilir.
 - Herkese açık sürüm, yerel ses arşivinin yerine [prosedürel sesler](../Tools/foley.py) kullanır. Yeniden üretmek için kurulum sırasında UE Python ile ses dosyaları oluşturulur ve SoundWave varlıkları olarak içe aktarılır.
 
+### Ses dosyaları nasıl hazırlanır?
+
+[Setup.ps1](../Setup.ps1), `Content/Flight/JetField.uasset` varsa ses üretimini ve içe aktarmayı atlar. Bu durumda kurulum çıktısında seslerle ilgili satırların görünmemesi normaldir.
+
+1. [foley.py](../Tools/foley.py) dosyaları `Intermediate/Foley` altında 48 kHz, 16 bit, tek kanallı WAV olarak üretir. On bir ses döngü halinde çalar. Kalan on iki ses tek seferlik efektlerdir.
+2. [import_foley.py](../Tools/import_foley.py) klasörde tam 23 WAV dosyası arar. Dosyaları Unreal içinde `/Game/Flight` konumuna aktarır ve her sesin yarım saniyeden uzun olduğunu doğrular.
+3. Her kayıt için `RELEASE_SOUND` satırında ad ve süre görünür. `RELEASE_READY` tüm seslerin işlendiğini gösterir. Kurulum ayrıca Unreal işleminin çıkış kodunu ve `JetField.uasset` dosyasını kontrol eder.
+
+Ara dosyaları saymak için proje klasöründe şu PowerShell komutunu kullanabilirsin.
+
+```powershell
+(Get-ChildItem -LiteralPath '.\Intermediate\Foley' -File -Filter '*.wav' -ErrorAction Stop | Measure-Object).Count
+```
+
 ### Uçuş testlerini yeniden çalıştırma
 
 [Kurulum](../Setup.ps1) Python bağımlılıklarını yükledikten sonra [uçuş testlerini](../Tools/verify_flight.py) çalıştırır. `Flight worker verification failed` hatası alırsan ilk hata satırını görmek için proje klasöründe yalnızca testleri çalıştırabilirsin. `UE_5_7_ROOT` değerini motorun kurulu olduğu klasöre göre düzenle.
