@@ -38,6 +38,20 @@ $env:UE_5_7_ROOT = 'C:\Program Files\Epic Games\UE_5.7'
 
 Motor farklı bir klasördeyse üçüncü satırdaki yolu değiştir. Kurulum, Unreal'ın Python ortamını kullanarak NumPy ve JSBSim'i proje içindeki `Tools/Runtime` dizinine kurar, uçuş testlerini çalıştırır, C++ modülünü derler ve 23 ses efektini yerel olarak üretir. Oyun Unreal'ın `-game` modunda açılır.
 
+### Unreal Engine farklı bir klasördeyse
+
+`UE_5_7_ROOT` değişkenini PowerShell'de ayarladıysan değeri o oturum için geçerlidir. Yeni bir pencere açtığında motorun kurulu olduğu klasörü `-Engine` ile doğrudan da belirtebilirsin.
+
+```powershell
+.\Setup.ps1 -Engine 'D:\Epic Games\UE_5.7'
+.\Fly.ps1 -Engine 'D:\Epic Games\UE_5.7' -Scene Valley
+```
+
+- Kurulum `-Engine` ile yeniden çalıştırmanı isterse seçtiğin dizinde `Engine\Build\BatchFiles\Build.bat` ve `Engine\Binaries\ThirdParty\Python3\Win64\python.exe` dosyalarının bulunduğunu kontrol et.
+- `Run Setup.ps1 first` mesajı, `Binaries\Win64\UnrealEditor-KaanSim.dll` dosyasının bulunamadığını gösterir. Proje klasöründe kurulum komutunu çalıştır. Kurulum başarıyla tamamlandığında uçuş komutunu yeniden dene.
+
+### Başlangıç sahneleri
+
 | Başlangıç | Komut |
 |:--|:--|
 | Hangarda hazır bekle | `.\Fly.ps1 -Scene Hangar` |
