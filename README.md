@@ -65,13 +65,19 @@ Sahne seçmeden `.\Fly.ps1` komutunu çalıştırırsan uçuş `Valley` sahnesin
 
 ## İlk uçuş
 
+Hangarda başlıyorsan **Enter** ile otomatik uçuşu başlat. Vadi sahnesinde uçuş zaten otomatik başlar. **Home** ile kokpite geç, ardından kumandayı almak için **F** tuşuna bas. Otomatik uçuşa dönmek için **Enter** yeterli.
+
 | Tuşlar | Kontrol |
 |:--|:--|
 | **Home** · **Z** · **End** | Kokpit · panel yakın planı · takip kamerası |
 | **F** · **W / S** | Otomatik ve manuel kumanda geçişi · gaz |
 | **A / D** · **↓ / ↑** | Yatış · burun yukarı / aşağı |
+| **Q / E** | Burnu sola / sağa çevir |
+| **P** · **R** | Duraklat veya sürdür · uçuşu sıfırla |
 | **1** · **2** · **3** · **4** | Gündüz · gece · gün batımı · yağmur |
 | **Tab** · **M** · **H** | Göstergeler · ses · yardım |
+
+**Page Up** ve **Page Down** ses seviyesini sekizer puan değiştirir ve sessiz modu kapatır. Uçuşu duraklattığında **P** ile aynı kumanda modunda devam edebilirsin.
 
 ## Galeri
 
@@ -101,3 +107,4 @@ Sahne seçmeden `.\Fly.ps1` komutunu çalıştırırsan uçuş `Valley` sahnesin
 [Blender betiği](Tools/canopy18.py) dokuz V18 modelinin dal ve gövde geometrisini üretir. [Yerleşim kodu](Source/KaanSim/Landscape.inl) çok dik yamaçları eler, ardından yüksekliğe ve kıyıya uzaklığa göre tür seçer. Örneğin, kızılağaçlar yalnızca kıyıya yakın, alçak kesimlerde yetişir.
 
 **Kapsam**　Bu bağımsız projenin uçuş modeli ve kokpiti yaklaşık bir yorumdur. Gerçek KAAN uçuş verileriyle doğrulanmamıştır. TUSAŞ ile resmî bir bağlantısı yoktur. [Kaynaklar, sürüm farkları ve teknik notlar](docs/NOTES.md)
+
