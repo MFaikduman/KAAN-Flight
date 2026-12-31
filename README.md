@@ -86,8 +86,18 @@ Sahne seçmeden `.\Fly.ps1` komutunu çalıştırırsan uçuş `Valley` sahnesin
 ## Projenin içinde
 
 - [Uçuş modeli](Tools/flight.py) özel kuvvet ve momentleri JSBSim ile 120 Hz'de işler. [Testler](Tools/verify_flight.py) ardışık Mach geçişlerini, dönüşü, tırmanışı ve uzun vadi uçuşunu denetler.
-- [Bitki örtüsü](Source/KaanSim/Landscape.inl) üç ağaç ailesinin 12 farklı formunu eğim, yükseklik ve kıyıya göre dağıtır. [Blender betiği](Tools/canopy18.py) dokuz yeni formun dal ve gövde geometrisini üretir.
 - [Kokpit parçaları](Source/KaanSim/Coaming.inl) çalışma anında çizilir. [Optik malzeme](Tools/optics.py) ekran dokusunu, güneş yönünü ve yağmuru birlikte kullanır.
 
-**Kapsam**　Bu bağımsız projenin uçuş modeli ve kokpiti yaklaşık bir yorumdur. Gerçek KAAN uçuş verileriyle doğrulanmamıştır. TUSAŞ ile resmî bir bağlantısı yoktur. [Kaynaklar, sürüm farkları ve teknik notlar](docs/NOTES.md)
+### Vadideki ağaçlar
 
+[İlhan Kılıç](https://github.com/ilhanbuilds) vadideki ladin, çam ve kızılağaç modellerini hazırladı. [Orman görüntüsünde](docs/images/Trees18.png) üç türü bir arada görebilirsin.
+
+| Tür | Temel model | V18 modelleri |
+|:--|:--|:--|
+| Ladin | `Spruce17` | `Spire18`, `Wind18`, `OldFir18` |
+| Çam | `Pine17` | `Parasol18`, `Slope18`, `Fork18` |
+| Kızılağaç | `Alder17` | `Young18`, `Grove18`, `Lean18` |
+
+[Blender betiği](Tools/canopy18.py) dokuz V18 modelinin dal ve gövde geometrisini üretir. [Yerleşim kodu](Source/KaanSim/Landscape.inl) çok dik yamaçları eler, ardından yüksekliğe ve kıyıya uzaklığa göre tür seçer. Örneğin, kızılağaçlar yalnızca kıyıya yakın, alçak kesimlerde yetişir.
+
+**Kapsam**　Bu bağımsız projenin uçuş modeli ve kokpiti yaklaşık bir yorumdur. Gerçek KAAN uçuş verileriyle doğrulanmamıştır. TUSAŞ ile resmî bir bağlantısı yoktur. [Kaynaklar, sürüm farkları ve teknik notlar](docs/NOTES.md)
