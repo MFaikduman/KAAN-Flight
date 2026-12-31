@@ -44,9 +44,10 @@ Motor farklı bir klasördeyse üçüncü satırdaki yolu değiştir. Kurulum, U
 | Vadiye otomatik gir | `.\Fly.ps1 -Scene Valley` |
 | Altın saatte bulutların üzerine çık | `.\Fly.ps1 -Scene Sunset` |
 | Yıldızların altında uç | `.\Fly.ps1 -Scene Night` |
+| Yüksek irtifada manuel uçuşa başla | `.\Fly.ps1 -Scene High` |
 | Bulut içinde başla | `.\Fly.ps1 -Scene CloudStart` |
 
-Sessiz başlamak için komuta `-Quiet` ekle.
+Sahne seçmeden `.\Fly.ps1` komutunu çalıştırırsan uçuş `Valley` sahnesinde başlar. Herhangi bir sahneyi sessiz açmak için `-Quiet` ekle. Örneğin, `.\Fly.ps1 -Scene High -Quiet` ile yüksek irtifada sessiz başlayıp **M** tuşuyla sesi açabilirsin.
 
 ## İlk uçuş
 
@@ -75,3 +76,4 @@ Sessiz başlamak için komuta `-Quiet` ekle.
 - [Kokpit parçaları](Source/KaanSim/Coaming.inl) çalışma anında çizilir. [Optik malzeme](Tools/optics.py) ekran dokusunu, güneş yönünü ve yağmuru birlikte kullanır.
 
 **Kapsam**　Bu bağımsız projenin uçuş modeli ve kokpiti yaklaşık bir yorumdur. Gerçek KAAN uçuş verileriyle doğrulanmamıştır. TUSAŞ ile resmî bir bağlantısı yoktur. [Kaynaklar, sürüm farkları ve teknik notlar](docs/NOTES.md)
+
