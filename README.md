@@ -22,9 +22,11 @@ Nehir yatağını takip ederek vadiye gir, kokpitten sağdaki şelaleyi izle ve 
 
 | Panel yakın planı | Yağmurda kanopi |
 |:--|:--|
-| [![Panel](docs/images/Panel18.png)](docs/images/Panel18.png) | [![Yağmur](docs/images/RainGlass14.png)](docs/images/RainGlass14.png) |
+| [![Kokpit gösterge panelinin yakın planı](docs/images/Panel18.png)](docs/images/Panel18.png) | [![Yağmur altında kokpit kanopisi](docs/images/RainGlass14.png)](docs/images/RainGlass14.png) |
 
 ## Kurulum
+
+[Kurulum hatalarını incele](docs/TROUBLESHOOTING.md) · [Uçuş testlerini yeniden çalıştır](docs/NOTES.md#uçuş-testlerini-yeniden-çalıştırma)
 
 Windows x64, DirectX 12 uyumlu bir ekran kartı, **Unreal Engine 5.7.4** ve Visual Studio 2022'nin C++ oyun geliştirme araçları ile Windows SDK gerekir. İlk çalıştırmada bağımlılıklar ve gölgelendiriciler hazırlanır.
 
@@ -36,7 +38,7 @@ $env:UE_5_7_ROOT = 'C:\Program Files\Epic Games\UE_5.7'
 .\Fly.ps1 -Scene Valley
 ```
 
-Motor farklı bir klasördeyse üçüncü satırdaki yolu değiştir. Kurulum, Unreal'ın Python ortamını kullanarak NumPy ve JSBSim'i proje içindeki `Tools/Runtime` dizinine kurar, uçuş testlerini çalıştırır, C++ modülünü derler ve 23 ses efektini yerel olarak üretir. Oyun Unreal'ın `-game` modunda açılır.
+Motor farklı bir klasördeyse üçüncü satırdaki yolu değiştir. Kurulum, Unreal'ın Python ortamını kullanarak NumPy ve JSBSim'i proje içindeki `Tools/Runtime` dizinine kurar, uçuş testlerini çalıştırır, C++ modülünü derler ve `JetField.uasset` yoksa 23 ses efektini yerel olarak üretir. Oyun Unreal'ın `-game` modunda açılır.
 
 ### Unreal Engine farklı bir klasördeyse
 
@@ -65,6 +67,8 @@ Sahne seçmeden `.\Fly.ps1` komutunu çalıştırırsan uçuş `Valley` sahnesin
 
 ## İlk uçuş
 
+[Oyun kumandası ve fareyle kamera kullanımı](docs/CONTROLS.md)
+
 Hangarda başlıyorsan **Enter** ile otomatik uçuşu başlat. Vadi sahnesinde uçuş zaten otomatik başlar. **Home** ile kokpite geç, ardından kumandayı almak için **F** tuşuna bas. Otomatik uçuşa dönmek için **Enter** yeterli.
 
 | Tuşlar | Kontrol |
@@ -85,9 +89,9 @@ Hangarda başlıyorsan **Enter** ile otomatik uçuşu başlat. Vadi sahnesinde u
 
 | Su perdesi ve sürüklenen sis | Ladin, çam ve kızılağaç |
 |:--|:--|
-| [![Şelale](docs/images/Foam18.png)](docs/images/Foam18.png) | [![Orman](docs/images/Trees18.png)](docs/images/Trees18.png) |
+| [![Şelalenin önünde sürüklenen sis](docs/images/Foam18.png)](docs/images/Foam18.png) | [![Vadideki ladin, çam ve kızılağaçlar](docs/images/Trees18.png)](docs/images/Trees18.png) |
 | **Dönüşte gövde ışığı** | **Bulutların üzerinde gece** |
-| [![Yatış](docs/images/Turn.png)](docs/images/Turn.png) | [![Yıldızlar](docs/images/Night14.png)](docs/images/Night14.png) |
+| [![Dönüş sırasında uçağın gövdesine vuran ışık](docs/images/Turn.png)](docs/images/Turn.png) | [![Bulutların üzerinde yıldızlı gece uçuşu](docs/images/Night14.png)](docs/images/Night14.png) |
 
 ## Projenin içinde
 
