@@ -32,7 +32,20 @@ If you see `Run Setup.ps1 first`, the launcher could not find `Binaries/Win64/Un
 
 ![V18 canopy](images/Cockpit18.png)
 
-**Home** opens the cockpit, **Z** zooms the panel and **End** switches to chase view. **F** toggles manual control. Use **W / S** for throttle, **A / D** for roll and **↓ / ↑** for pitch up and down. Press **1–4** for daylight, night, sunset and rain. **H** shows help.
+### First flight
+
+1. In the hangar, press **Enter** to start automatic flight. The Valley preset starts in automatic mode.
+2. Press **Home** to enter the cockpit. Hold the right mouse button to look around, then release it to centre the view. Press **Z** to focus on the instrument panel.
+3. Press **F** to switch to manual control. Use **W / S** for throttle, **A / D** for roll, **↓ / ↑** for pitch up and down, and **Q / E** for yaw.
+4. Press **P** to pause and press it again to resume. **Enter** returns to automatic flight. **R** resets the flight.
+
+| Action | Input |
+|:--|:--|
+| Follow the aircraft or cycle through cameras | **End** or **C** |
+| Orbit the aircraft with help and menus closed | Drag with the left mouse button and use the wheel to adjust distance |
+| Switch to day, night, sunset or rain | **1**, **2**, **3** or **4** |
+| Toggle instruments or help | **Tab** or **H** |
+| Mute or change volume | **M** or **Page Up / Page Down** |
 
 [Gallery](../README.md#galeri) · [Asset credits and technical notes](NOTES.md)
 
